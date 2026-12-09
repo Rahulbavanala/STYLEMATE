@@ -1,0 +1,14 @@
+
+{% extends "base.html" %}{% block title %}Dashboard — STYLEMATE{% endblock %}{% block content %}
+
+<div class="welcome-row"><div><div class="eyebrow">YOUR PERSONAL STYLE SPACE</div><h1>Hello, {{ logged_user.name.split(' ')[0] }} <em>✦</em></h1><p class="muted">Your wardrobe is ready. What are we dressing for today?</p></div><a class="btn primary" href="{{ url_for('stylist') }}">Find my outfit ↗</a></div>
+
+<div class="stats-grid"><div class="stat"><span>WARDROBE ITEMS</span><strong>{{ items|length }}</strong><small>Pieces saved in your closet</small></div><div class="stat"><span>SAVED LOOKS</span><strong>{{ saved }}</strong><small>Your outfit ideas</small></div><div class="stat"><span>STYLE PROFILE</span><strong>{{ 'Ready' if profile and profile.style_preference else 'Pending' }}</strong><small><a href="{{ url_for('profile') }}">Update your profile →</a></small></div></div>
+
+<div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><div class="eyebrow">YOUR CLOSET</div><h2>Recently added</h2></div><a href="{{ url_for('wardrobe') }}">View all →</a></div>{% if items %}<div class="item-grid">{% for item in items[:6] %}<div class="item-card">{% if item.image %}<img src="{{ url_for('static',filename='uploads/'+item.image) }}">{% else %}<div class="item-placeholder">{{ item.category[:1] }}</div>{% endif %}<b>{{ item.item_name }}</b><small>{{ item.color }} · {{ item.category }}</small></div>{% endfor %}</div>{% else %}<p class="muted">Your digital wardrobe is empty. Add your first clothing item.</p>{% endif %}<a class="btn dark" href="{{ url_for('wardrobe') }}">+ Add wardrobe item</a></section>
+
+<section class="panel dark-panel"><div class="eyebrow">YOUR NEXT LOOK</div><h2>Let the occasion<br>set the direction.</h2><p>Tell us the event, time and weather. We'll build a look from the pieces you already own.</p><a class="btn light" href="{{ url_for('stylist') }}">Open AI Stylist ↗</a><div class="panel-mark">SM</div></section></div>
+
+<section class="panel"><div class="panel-head"><div><div class="eyebrow">STYLE JOURNAL</div><h2>Recent outfit feedback</h2></div><a href="{{ url_for('rate') }}">Rate a new outfit →</a></div>{% if ratings %}<div class="rating-list">{% for r in ratings %}<div><b>{{ r.outfit }}</b><span>{{ r.score }}/100</span><small>{{ r.feedback }}</small></div>{% endfor %}</div>{% else %}<p class="muted">Your style history will appear here as you rate outfits.</p>{% endif %}</section>
+
+{% endblock %}

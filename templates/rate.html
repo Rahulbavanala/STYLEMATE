@@ -1,0 +1,105 @@
+
+{% extends "base.html" %}
+
+{% block title %}Rate Outfit — STYLEMATE{% endblock %}
+
+{% block content %}
+<div class="page-heading">
+    <div class="eyebrow">AI POWERED OUTFIT ANALYSIS</div>
+    <h1>Rate your <em>outfit.</em></h1>
+    <p class="muted">Upload a complete photograph and let STYLEMATE analyse your actual look.</p>
+</div>
+
+<form class="panel form-stack narrow" method="POST" enctype="multipart/form-data">
+    <label for="outfit_image">Upload your complete outfit photograph</label>
+    <input
+        id="outfit_image"
+        type="file"
+        name="outfit_image"
+        accept="image/png,image/jpeg,image/webp"
+        required
+        onchange="previewOutfit(event)"
+    >
+
+    <div id="previewContainer" style="display:none; margin-top:16px;">
+        <img
+            id="outfitPreview"
+            alt="Selected outfit preview"
+            style="display:block; max-width:100%; max-height:420px; object-fit:contain; border-radius:12px;"
+        >
+    </div>
+
+    <p class="muted">Upload a clear, well-lit full-body photograph. Maximum size: 5 MB.</p>
+    <button class="btn primary" type="submit">Analyse my outfit ↗</button>
+</form>
+
+{% if analysis %}
+<section class="panel result-panel" style="margin-top:28px;">
+    {% if uploaded_image %}
+    <img
+        src="{{ url_for('static', filename='uploads/' ~ uploaded_image) }}"
+        alt="Your uploaded outfit"
+        style="display:block; max-width:100%; max-height:420px; object-fit:contain; border-radius:12px; margin-bottom:20px;"
+    >
+    {% endif %}
+
+    <div class="eyebrow">YOUR STYLEMATE ANALYSIS</div>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
+        <h2>{{ analysis.title }}</h2>
+        <div class="score-circle" aria-label="Outfit score {{ analysis.score }} out of 10">
+            <strong>{{ analysis.score }}</strong><small>/10</small>
+        </div>
+    </div>
+
+    <h3>Overall assessment</h3>
+    <p>{{ analysis.summary }}</p>
+
+    <div class="two-col result-notes">
+        <div>
+            <h3>What works well</h3>
+            {% for item in analysis.strengths %}
+                <p>✦ {{ item }}</p>
+            {% else %}
+                <p class="muted">No specific strengths were returned.</p>
+            {% endfor %}
+        </div>
+        <div>
+            <h3>What can improve</h3>
+            {% for item in analysis.improvements %}
+                <p>＋ {{ item }}</p>
+            {% else %}
+                <p class="muted">No specific improvements were returned.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <h3>Stylist recommendation</h3>
+    <p>{{ analysis.suggestion }}</p>
+</section>
+{% endif %}
+
+<script>
+function previewOutfit(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const allowed = ["image/jpeg", "image/png", "image/webp"];
+    if (!allowed.includes(file.type)) {
+        alert("Please choose a JPG, PNG or WEBP image.");
+        event.target.value = "";
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Image must be 5 MB or smaller.");
+        event.target.value = "";
+        return;
+    }
+
+    const preview = document.getElementById("outfitPreview");
+    const container = document.getElementById("previewContainer");
+    preview.src = URL.createObjectURL(file);
+    container.style.display = "block";
+}
+</script>
+{% endblock %}

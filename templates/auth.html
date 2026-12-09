@@ -1,0 +1,8 @@
+
+{% extends "base.html" %}{% block title %}{{ 'Create account' if mode=='register' else 'Log in' }} — STYLEMATE{% endblock %}{% block content %}
+
+<div class="auth-wrap"><div class="auth-side"><div class="eyebrow">WELCOME TO YOUR STYLE SPACE</div><h1>{{ 'Your style journey starts here.' if mode=='register' else 'Good style. Great to see you again.' }}</h1><p>Keep your wardrobe organized, make better outfit choices and build a style that feels like you.</p><div class="auth-decoration">S<span>M</span></div></div><form class="form-card" method="post"><div class="eyebrow">{{ 'CREATE YOUR ACCOUNT' if mode=='register' else 'MEMBER ACCESS' }}</div><h2>{{ 'Create account' if mode=='register' else 'Welcome back' }}</h2><p class="muted">A few details and you're in.</p>
+
+{% if mode=='register' %}<label>Full name<input name="name" placeholder="Your name" required></label>{% endif %}
+
+<label>Email address<input name="email" type="email" placeholder="you@example.com" required></label><label>Password<input name="password" type="password" minlength="8" placeholder="At least 8 characters" required></label><button class="btn primary full">{{ 'Create my account' if mode=='register' else 'Log in' }} ↗</button><p class="muted center">{% if mode=='register' %}Already a member? <a href="{{ url_for('login') }}">Log in</a>{% else %}New to STYLEMATE? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p></form></div>{% endblock %}

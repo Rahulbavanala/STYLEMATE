@@ -1,0 +1,10 @@
+
+{% extends "base.html" %}{% block title %}Fashion Coach — STYLEMATE{% endblock %}{% block content %}<div class="page-heading"><div class="eyebrow">A LITTLE HELP, A LOT OF STYLE</div><h1>Your personal <em>fashion coach.</em></h1><p class="muted">Ask about colour pairing, occasions, wardrobe gaps or building a signature style.</p></div><section class="chat-panel"><div class="chat-head"><div class="avatar">SM</div><div><b>STYLEMATE Assistant</b><small>Personal styling companion</small></div><span class="online">● Online</span></div><div class="chat-messages" id="messages"><div class="bubble bot">Hey! I'm your STYLEMATE coach. Tell me what you're dressing for, or ask me how to improve a look.</div></div><form id="chatForm" class="chat-input"><input id="message" placeholder="Ask your fashion question..." autocomplete="off"><button class="btn primary">Send ↗</button></form></section>{% endblock %}{% block scripts %}<script>
+
+const form=document.getElementById('chatForm'), input=document.getElementById('message'), messages=document.getElementById('messages');
+
+form.addEventListener('submit',async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;add(message,'user');input.value='';const wait=add('Thinking…','bot');try{const r=await fetch('{{ url_for("assistant_api") }}',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})});const d=await r.json();wait.textContent=d.reply||'I could not generate a response.';}catch(err){wait.textContent='Connection issue. Please try again.';}});
+
+function add(text,kind){const el=document.createElement('div');el.className='bubble '+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
+
+</script>{% endblock %}
